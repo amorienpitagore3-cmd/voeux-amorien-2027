@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vœux du Nouvel An 2027 — AMORIEN</title>
+  <meta name="description" content="Une nouvelle année, une nouvelle page, de nouveaux espoirs... Découvrez les vœux de Nouvel An 2027 d'AMORIEN." />
+  <meta property="og:title" content="✨ Bonne Année 2027 — Les vœux d'AMORIEN ❤️" />
+  <meta property="og:description" content="Cliquez pour ouvrir votre message personnalisé du Nouvel An 2027." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg-dark:#050508; --gold-1:#bf953f; --gold-2:#fcf6ba; --gold-3:#d4af37; --gold-4:#aa771c; --text-white:#f8f6f0; --glass-bg:rgba(12,11,16,.72); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html,body { width:100%; min-height:100dvh; background:radial-gradient(circle at 50% 25%,#17131d 0%,#07060a 55%,#020203 100%); color:var(--text-white); font-family:'Montserrat',-apple-system,BlinkMacSystemFont,sans-serif; overflow-x:hidden; }
+    #celebration-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:auto; }
+    .ambient-glow { position:fixed; top:50%; left:50%; width:min(85vw,560px); height:min(85vw,560px); transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(212,175,55,.14) 0%,rgba(212,175,55,0) 70%); pointer-events:none; z-index:0; animation:pulseGlow 6s ease-in-out infinite; }
+    @keyframes pulseGlow { 0%,100% { opacity:.7; transform:translate(-50%,-50%) scale(1); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.08); } }
+    .sound-btn { position:fixed; top:max(16px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right)); z-index:30; display:flex; align-items:center; gap:8px; padding:10px 15px; border-radius:999px; border:1px solid rgba(212,175,55,.45); background:rgba(10,10,14,.75); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); color:var(--gold-2); font-family:'Montserrat',sans-serif; font-size:.78rem; font-weight:500; letter-spacing:.04em; cursor:pointer; transition:all .3s ease; box-shadow:0 4px 20px rgba(0,0,0,.5); }
+    .sound-btn:hover { border-color:var(--gold-2); box-shadow:0 0 18px rgba(212,175,55,.35); }
+    .sound-btn svg { width:16px; height:16px; fill:currentColor; }
+    .stage { position:relative; z-index:10; min-height:100dvh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:72px 18px 40px; pointer-events:none; }
+    .gold-text { background:linear-gradient(135deg,var(--gold-1) 0%,var(--gold-2) 32%,var(--gold-3) 55%,#fff5c0 75%,var(--gold-4) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 28px rgba(212,175,55,.25); }
+    #intro-screen { pointer-events:auto; max-width:650px; width:100%; text-align:center; display:flex; flex-direction:column; align-items:center; gap:24px; transition:opacity .8s ease,transform .8s ease; }
+    #intro-screen.hidden { opacity:0; transform:scale(.95) translateY(-14px); pointer-events:none; position:absolute; }
+    .year-badge { font-family:'Cinzel',serif; font-size:clamp(3.2rem,12vw,5.8rem); font-weight:700; letter-spacing:.14em; line-height:1; filter:drop-shadow(0 0 25px rgba(212,175,55,.35)); animation:floatGentle 4.5s ease-in-out infinite; }
+    @keyframes floatGentle { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-6px); } }
+    .ornament-line { display:flex; align-items:center; justify-content:center; gap:14px; width:220px; }
+    .ornament-line span { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold-3),transparent); }
+    .ornament-diamond { width:8px; height:8px; background:var(--gold-2); transform:rotate(45deg); box-shadow:0 0 12px var(--gold-3); }
+    .intro-quote { font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:clamp(1.45rem,5vw,2.15rem); line-height:1.45; color:var(--text-white); text-shadow:0 2px 18px rgba(0,0,0,.85); padding:0 8px; }
+    .from-tag { font-size:.8rem; text-transform:uppercase; letter-spacing:.28em; color:rgba(252,246,186,.78); }
+    .btn-gold { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:8px; padding:17px 36px; border:1px solid rgba(255,245,192,.65); border-radius:999px; background:linear-gradient(135deg,#b8892a 0%,#f5df8e 48%,#c59633 100%); color:#141008; font-family:'Montserrat',sans-serif; font-size:1rem; font-weight:600; letter-spacing:.05em; cursor:pointer; box-shadow:0 0 28px rgba(212,175,55,.45),inset 0 1px 2px rgba(255,255,255,.8); transition:transform .25s ease,box-shadow .25s ease; animation:btnPulse 2.6s ease-in-out infinite; }
+    .btn-gold::after { content:""; position:absolute; top:-50%; left:-75%; width:50%; height:200%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent); transform:skewX(-25deg); animation:shimmer 3.2s infinite; }
+    @keyframes shimmer { 0% { left:-75%; } 45%,100% { left:135%; } }
+    @keyframes btnPulse { 0%,100% { box-shadow:0 0 22px rgba(212,175,55,.42),inset 0 1px 2px rgba(255,255,255,.8); } 50% { box-shadow:0 0 38px rgba(252,246,186,.72),inset 0 1px 2px rgba(255,255,255,.9); } }
+    .btn-gold:hover { transform:translateY(-2px) scale(1.03); }
+    .btn-gold:active { transform:scale(.98); }
+    #wishes-card { pointer-events:auto; display:none; max-width:680px; width:100%; padding:clamp(26px,5vw,46px) clamp(20px,5vw,44px); border-radius:22px; background:var(--glass-bg); border:1px solid rgba(212,175,55,.38); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 24px 70px rgba(0,0,0,.75),inset 0 0 40px rgba(212,175,55,.06); position:relative; opacity:0; transform:translateY(24px); transition:opacity .9s ease,transform .9s ease; }
+    #wishes-card.visible { opacity:1; transform:translateY(0); }
+    .corner { position:absolute; width:22px; height:22px; border-color:rgba(252,246,186,.6); border-style:solid; pointer-events:none; }
+    .corner.tl { top:12px; left:12px; border-width:1.5px 0 0 1.5px; border-radius:6px 0 0 0; }
+    .corner.tr { top:12px; right:12px; border-width:1.5px 1.5px 0 0; border-radius:0 6px 0 0; }
+    .corner.bl { bottom:12px; left:12px; border-width:0 0 1.5px 1.5px; border-radius:0 0 0 6px; }
+    .corner.br { bottom:12px; right:12px; border-width:0 1.5px 1.5px 0; border-radius:0 0 6px 0; }
+    #message-container { display:flex; flex-direction:column; gap:16px; text-align:center; }
+    .msg-line { font-size:clamp(.98rem,2.8vw,1.08rem); line-height:1.72; color:rgba(248,246,240,.94); font-weight:300; min-height:1.2em; }
+    .msg-line.headline { font-family:'Cinzel',serif; font-size:clamp(1.22rem,4.3vw,1.72rem); font-weight:700; letter-spacing:.06em; line-height:1.4; background:linear-gradient(135deg,var(--gold-1),var(--gold-2),var(--gold-3),#fff5c0); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:6px; filter:drop-shadow(0 0 14px rgba(212,175,55,.25)); }
+    .msg-line.affection { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.2rem,3.6vw,1.42rem); color:var(--gold-2); margin-top:6px; }
+    .msg-line.signature { font-family:'Cinzel',serif; font-size:clamp(1.35rem,4.5vw,1.75rem); font-weight:700; letter-spacing:.16em; background:linear-gradient(135deg,var(--gold-1),var(--gold-2),var(--gold-3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .typing-cursor::after { content:"|"; color:var(--gold-2); margin-left:3px; animation:blinkCursor .75s infinite; }
+    @keyframes blinkCursor { 0%,50% { opacity:1; } 51%,100% { opacity:0; } }
+    .share-wrapper { margin-top:28px; padding-top:22px; border-top:1px solid rgba(212,175,55,.22); display:flex; flex-direction:column; align-items:center; gap:12px; opacity:0; transform:translateY(12px); transition:opacity .8s ease,transform .8s ease; pointer-events:none; }
+    .share-wrapper.ready { opacity:1; transform:translateY(0); pointer-events:auto; }
+    .btn-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 28px; border-radius:999px; border:1px solid rgba(252,246,186,.55); background:linear-gradient(135deg,#1b1811 0%,#2d2410 100%); color:var(--gold-2); font-family:'Montserrat',sans-serif; font-size:.94rem; font-weight:500; letter-spacing:.04em; cursor:pointer; text-decoration:none; box-shadow:0 0 22px rgba(212,175,55,.25); transition:all .3s ease; }
+    .btn-whatsapp:hover { background:linear-gradient(135deg,#b8892a 0%,#f5df8e 50%,#c59633 100%); color:#141008; box-shadow:0 0 30px rgba(212,175,55,.55); transform:translateY(-2px); }
+    .btn-whatsapp svg { width:19px; height:19px; fill:currentColor; }
+    .tap-hint { font-size:.75rem; color:rgba(255,255,255,.45); letter-spacing:.04em; }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <canvas id="celebration-canvas"></canvas>
+  <button id="sound-toggle" class="sound-btn" aria-label="Activer ou désactiver la musique">
+    <svg id="icon-sound-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+    <svg id="icon-sound-on" viewBox="0 0 24 24" style="display:none;"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+    <span id="sound-label">Son désactivé</span>
+  </button>
+  <main class="stage">
+    <section id="intro-screen">
+      <div class="from-tag">Vœux d'AMORIEN</div>
+      <div class="year-badge gold-text">2027</div>
+      <div class="ornament-line"><span></span><div class="ornament-diamond"></div><span></span></div>
+      <p class="intro-quote">« Une nouvelle année, une nouvelle page, de nouveaux espoirs... »</p>
+      <button id="open-btn" class="btn-gold">Ouvrir mes vœux ❤️</button>
+    </section>
+    <section id="wishes-card" aria-live="polite">
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div id="message-container"></div>
+      <div id="share-wrapper" class="share-wrapper">
+        <a id="whatsapp-share" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
+          <span>Partager mes vœux</span>
+        </a>
+        <div class="tap-hint">Astuce : touchez l'écran pour lancer d'autres feux d'artifice ✨</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const canvas=document.getElementById('celebration-canvas');
+    const ctx=canvas.getContext('2d');
+    let width=0,height=0,dpr=Math.min(window.devicePixelRatio||1,2);
+    function resizeCanvas(){ width=window.innerWidth; height=window.innerHeight; dpr=Math.min(window.devicePixelRatio||1,2); canvas.width=width*dpr; canvas.height=height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); initStars(); }
+    const stars=[];
+    function initStars(){ stars.length=0; const count=Math.min(130,Math.floor(width*height/8500)); for(let i=0;i<count;i++) stars.push({x:Math.random()*width,y:Math.random()*height,r:Math.random()*1.6+.35,phase:Math.random()*Math.PI*2,speed:Math.random()*.025+.008,isGold:Math.random()>.45}); }
+    const rockets=[],particles=[],confetti=[];
+    const fireworkPalettes=[['#fcf6ba','#d4af37','#ffffff','#f5d76e'],['#ffd700','#ffea8a','#fff8dc','#c59633'],['#ffffff','#ffe599','#e6c25a','#f7e7ce']];
+    function launchRocket(targetX=null,targetY=null){ const startX=width*(.2+Math.random()*.6),tx=targetX??width*(.12+Math.random()*.76),ty=targetY??height*(.14+Math.random()*.42),palette=fireworkPalettes[Math.floor(Math.random()*fireworkPalettes.length)]; rockets.push({x:startX,y:height+10,tx,ty,vx:(tx-startX)*.024,vy:(ty-(height+10))*.024,palette,trail:[]}); }
+    function explode(x,y,palette){ const count=width<600?48:72; for(let i=0;i<count;i++){ const angle=Math.PI*2*i/count+(Math.random()-.5)*.25,speed=Math.random()*4.6+1.4; particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,alpha:1,decay:Math.random()*.015+.011,color:palette[Math.floor(Math.random()*palette.length)],size:Math.random()*2.4+1.1,sparkle:Math.random()>.5}); } }
+    function spawnConfettiBurst(amount=65){ const colors=['#fcf6ba','#d4af37','#ffffff','#b8892a','#ffe699']; for(let i=0;i<amount;i++) confetti.push({x:Math.random()*width,y:-20-Math.random()*(height*.4),w:Math.random()*8+5,h:Math.random()*4+3,vx:(Math.random()-.5)*2.2,vy:Math.random()*2.4+1.4,tilt:Math.random()*Math.PI*2,tiltSpeed:Math.random()*.12+.04,color:colors[Math.floor(Math.random()*colors.length)],alpha:.92}); }
+    let celebrationMode=false,lastAutoFirework=0;
+    function animate(timestamp){ requestAnimationFrame(animate); ctx.clearRect(0,0,width,height); for(const s of stars){ s.phase+=s.speed; const alpha=.25+.75*(.5+.5*Math.sin(s.phase)); ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fillStyle=s.isGold?`rgba(252, 246, 186, ${alpha})`:`rgba(255, 255, 255, ${alpha*.85})`; ctx.fill(); }
+      const interval=celebrationMode?950:2300; if(timestamp-lastAutoFirework>interval){ launchRocket(); if(celebrationMode&&Math.random()>.45) setTimeout(()=>launchRocket(),240); lastAutoFirework=timestamp; }
+      for(let i=rockets.length-1;i>=0;i--){ const r=rockets[i]; r.trail.push({x:r.x,y:r.y}); if(r.trail.length>8) r.trail.shift(); r.x+=r.vx; r.y+=r.vy; for(let t=0;t<r.trail.length;t++){ const pt=r.trail[t]; ctx.beginPath(); ctx.arc(pt.x,pt.y,1.5,0,Math.PI*2); ctx.fillStyle=`rgba(252, 246, 186, ${(t+1)/r.trail.length*.7})`; ctx.fill(); } if(Math.hypot(r.tx-r.x,r.ty-r.y)<14||r.y<=r.ty){ explode(r.x,r.y,r.palette); rockets.splice(i,1); } }
+      for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.vx*=.975; p.vy=p.vy*.975+.042; p.x+=p.vx; p.y+=p.vy; p.alpha-=p.decay; if(p.alpha<=0){particles.splice(i,1);continue;} ctx.save(); ctx.globalAlpha=p.sparkle&&Math.random()>.75?p.alpha*.4:p.alpha; ctx.fillStyle=p.color; ctx.shadowBlur=10; ctx.shadowColor=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+      for(let i=confetti.length-1;i>=0;i--){ const c=confetti[i]; c.tilt+=c.tiltSpeed; c.x+=c.vx+Math.sin(c.tilt)*.6; c.y+=c.vy; if(c.y>height+30){ if(celebrationMode&&confetti.length<75){c.y=-15;c.x=Math.random()*width;}else{confetti.splice(i,1);continue;} } ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(Math.sin(c.tilt)*.8); ctx.globalAlpha=c.alpha; ctx.fillStyle=c.color; ctx.fillRect(-c.w/2,(-c.h/2)*Math.cos(c.tilt),c.w,c.h*Math.abs(Math.cos(c.tilt))+1.2); ctx.restore(); }
+    }
+    canvas.addEventListener('click',e=>launchRocket(e.clientX,e.clientY)); window.addEventListener('resize',resizeCanvas); resizeCanvas(); requestAnimationFrame(animate);
+    let audioCtx=null,masterGain=null,isMusicPlaying=false,melodyTimer=null,stepIndex=0;
+    const soundToggleBtn=document.getElementById('sound-toggle'),iconSoundOn=document.getElementById('icon-sound-on'),iconSoundOff=document.getElementById('icon-sound-off'),soundLabel=document.getElementById('sound-label');
+    const festiveNotes=[523.25,659.25,783.99,1046.50,987.77,783.99,659.25,587.33,440,523.25,659.25,880,783.99,659.25,523.25,587.33,349.23,440,523.25,698.46,659.25,523.25,440,392,392,493.88,587.33,783.99,659.25,587.33,523.25,0];
+    function initAudio(){ if(!audioCtx){ const AudioContextClass=window.AudioContext||window.webkitAudioContext; if(!AudioContextClass) return false; audioCtx=new AudioContextClass(); masterGain=audioCtx.createGain(); masterGain.gain.value=.22; const filter=audioCtx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value=2100; masterGain.connect(filter); filter.connect(audioCtx.destination); } if(audioCtx.state==='suspended') audioCtx.resume(); return true; }
+    function playChimeNote(freq,duration=1.6){ if(!audioCtx||!isMusicPlaying||freq===0)return; const now=audioCtx.currentTime,osc1=audioCtx.createOscillator(),osc2=audioCtx.createOscillator(),noteGain=audioCtx.createGain(); osc1.type='sine'; osc1.frequency.setValueAtTime(freq,now); osc2.type='triangle'; osc2.frequency.setValueAtTime(freq*.5,now); noteGain.gain.setValueAtTime(.0001,now); noteGain.gain.linearRampToValueAtTime(.28,now+.04); noteGain.gain.exponentialRampToValueAtTime(.0001,now+duration); osc1.connect(noteGain); osc2.connect(noteGain); noteGain.connect(masterGain); osc1.start(now); osc2.start(now); osc1.stop(now+duration+.05); osc2.stop(now+duration+.05); }
+    function startMusic(){ if(!initAudio()) return; if(isMusicPlaying)return; isMusicPlaying=true; updateSoundUI(); playChimeNote(festiveNotes[stepIndex%festiveNotes.length],1.8); stepIndex++; melodyTimer=setInterval(()=>{playChimeNote(festiveNotes[stepIndex%festiveNotes.length],1.7);stepIndex++;},540); }
+    function stopMusic(){ isMusicPlaying=false; clearInterval(melodyTimer); melodyTimer=null; updateSoundUI(); }
+    function updateSoundUI(){ iconSoundOn.style.display=isMusicPlaying?'block':'none'; iconSoundOff.style.display=isMusicPlaying?'none':'block'; soundLabel.textContent=isMusicPlaying?'Son activé':'Son désactivé'; }
+    soundToggleBtn.addEventListener('click',()=>{if(isMusicPlaying)stopMusic();else startMusic();});
+    const openBtn=document.getElementById('open-btn'),introScreen=document.getElementById('intro-screen'),wishesCard=document.getElementById('wishes-card'),messageContainer=document.getElementById('message-container'),shareWrapper=document.getElementById('share-wrapper'),whatsappShare=document.getElementById('whatsapp-share');
+    const wishesParagraphs=[{text:'🎉 BONNE ET HEUREUSE ANNÉE 2027 ! 🎉',className:'msg-line headline'},{text:'À toi qui prends quelques instants pour ouvrir ce message, je souhaite une année exceptionnelle.',className:'msg-line'},{text:"Que 2027 soit pour toi une année de santé, de paix, d'amour, de bonheur et de réussite.",className:'msg-line'},{text:'Que tes projets deviennent réalité, que tes efforts portent leurs fruits et que chaque jour t’apporte une nouvelle raison de sourire.',className:'msg-line'},{text:'Que Dieu veille sur toi et protège tous ceux qui te sont chers.',className:'msg-line'},{text:'Merci de faire partie de mon histoire. Que cette nouvelle année nous réserve encore de magnifiques moments !',className:'msg-line'},{text:'Avec toute mon affection,',className:'msg-line affection'},{text:'AMORIEN ❤️',className:'msg-line signature'}];
+    function splitGraphemes(str){ if(typeof Intl!=='undefined'&&Intl.Segmenter){ const segmenter=new Intl.Segmenter('fr',{granularity:'grapheme'}); return Array.from(segmenter.segment(str),s=>s.segment); } return Array.from(str); }
+    function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+    async function typeMessageSequence(){ for(let pIndex=0;pIndex<wishesParagraphs.length;pIndex++){ const item=wishesParagraphs[pIndex],pEl=document.createElement('p'); pEl.className=item.className+' typing-cursor'; messageContainer.appendChild(pEl); const chars=splitGraphemes(item.text),charDelay=pIndex===0?28:22; for(let c=0;c<chars.length;c++){pEl.textContent+=chars[c];await sleep(charDelay);} pEl.classList.remove('typing-cursor'); if(window.innerHeight<760)pEl.scrollIntoView({behavior:'smooth',block:'nearest'}); await sleep(260); } shareWrapper.classList.add('ready'); }
+    function setupWhatsAppLink(){ const currentUrl=window.location.href,shareText=`✨ *Bonne Année 2027 !* ✨\nAMORIEN vous a préparé une surprise pour la nouvelle année ❤️\nOuvrez vos vœux ici 👇\n${currentUrl}`; whatsappShare.href=`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`; }
+    setupWhatsAppLink();
+    openBtn.addEventListener('click',()=>{ celebrationMode=true; startMusic(); for(let i=0;i<6;i++)setTimeout(()=>launchRocket(),i*180); spawnConfettiBurst(85); introScreen.classList.add('hidden'); setTimeout(()=>{ introScreen.style.display='none'; wishesCard.style.display='block'; requestAnimationFrame(()=>wishesCard.classList.add('visible')); setTimeout(()=>typeMessageSequence(),450); },650); });
+  </script>
+</body>
+</html>
